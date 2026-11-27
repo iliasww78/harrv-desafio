@@ -1,0 +1,12 @@
+# HAR-RV Pro · Desafío 100€ → 1.000€ (Web & Móvil)
+
+## Cómo subirlo gratis en 30 segundos (Netlify Drop)
+1. Descomprime esta carpeta `har-rv-web`.
+2. Entra en https://app.netlify.com/drop desde tu navegador.
+3. Arrastra la carpeta `har-rv-web` completa dentro de la página.
+4. Abre la URL gratuita que te genera desde el móvil o PC.
+
+## Cómo recuerda tu saldo, ganancias y operaciones
+- **Guardado automático en tu dominio (`localStorage`):** Cada vez que abres o cierras una operación, ganas o pierdes, o cambias parámetros, el navegador guarda automáticamente tu saldo actual, PnL acumulado, historial completo, racha y posición abierta dentro de la memoria persistente de ese dominio.
+- **Reanudación automática:** Si cierras el móvil o recargas la página, al volver a entrar recupera exactamente tu saldo y reanuda el bot sin perder nada.
+- **Botones `⬇ COPIA` y `⬆ RESTAURAR`:** Si empiezas en el PC y quieres llevarte exactamente ese mismo saldo al móvil (o viceversa), pulsa `⬇ COPIA` para descargar un `.json` y cárgalo en el otro dispositivo con `⬆ RESTAURAR`.

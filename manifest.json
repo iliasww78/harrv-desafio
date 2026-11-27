@@ -1,0 +1,9 @@
+{
+  "name": "HAR-RV Pro · 100€ a 1000€",
+  "short_name": "HAR-RV Pro",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07080a",
+  "theme_color": "#0d0f14",
+  "icons": []
+}
