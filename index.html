@@ -194,7 +194,7 @@ canvas{display:block}
       <div class="param-label">Apalancamiento Efectivo (x)</div>
       <input class="param-input" id="leverage-mult" type="number" value="15" min="1" max="50" step="1">
       <div class="param-label">Umbral Edge Alta Convicción (¢)</div>
-      <input class="param-input" id="threshold" type="number" value="1.0" min="0.5" max="20" step="0.5">
+      <input class="param-input" id="threshold" type="number" value="2.0" min="0.5" max="20" step="0.5">
       <div class="param-label">Horizonte máx. (min)</div>
       <input class="param-input" id="duration" type="number" value="4" min="1" max="30" step="1">
       <button class="btn btn-start" style="background:var(--border2);color:var(--text)" onclick="saveServerParams()">💾 GUARDAR AJUSTES EN NUBE</button>
@@ -288,7 +288,7 @@ canvas{display:block}
     <div class="panel-section">
       <div class="section-title">Modelo HAR-RV + Drift + Micro</div>
       <div class="model-eq">
-        <div class="eq">R:R = 1 : 2.1 · Breakeven WR = 33%</div>
+        <div class="eq">R:R = 1 : 2.2 · Breakeven WR = 31.3%</div>
         <div style="margin-top:3px">Motor ejecutándose 24/7 en Render</div>
       </div>
       <div class="metric-row"><span class="metric-label">RV₁ / RV₅</span><span class="metric-val ac" id="rv1">—</span></div>
@@ -383,7 +383,7 @@ const S = {
   consecWins: 0,
   cooldownUntil: 0,
   goalReached: false,
-  params: { riskPct: 25, leverage: 15, thresholdCents: 1.0, durationMin: 4 },
+  params: { riskPct: 25, leverage: 15, thresholdCents: 2.0, durationMin: 4 },
   paramsInitialized: false
 };
 
@@ -539,7 +539,7 @@ async function syncServerState(manual = false) {
     if (!S.paramsInitialized && st.params) {
       el('risk-pct').value = st.params.riskPct ?? 25;
       el('leverage-mult').value = st.params.leverage ?? 15;
-      el('threshold').value = st.params.thresholdCents ?? 1.0;
+      el('threshold').value = st.params.thresholdCents ?? 2.0;
       el('duration').value = st.params.durationMin ?? 4;
       S.paramsInitialized = true;
     }
@@ -598,7 +598,7 @@ function saveServerParams() {
   const params = {
     riskPct: parseFloat(el('risk-pct').value) || 25,
     leverage: parseFloat(el('leverage-mult').value) || 15,
-    thresholdCents: parseFloat(el('threshold').value) || 1.0,
+    thresholdCents: parseFloat(el('threshold').value) || 2.0,
     durationMin: parseFloat(el('duration').value) || 4
   };
   sendControl({ params });
@@ -829,7 +829,7 @@ function renderLiveModelIndicators() {
   const bestEdge = Math.max(e_up, e_dn);
   const bestDir = e_up >= e_dn ? 'up' : 'down';
   const winProb = bestDir === 'up' ? p_up : p_down;
-  const effectiveThreshold = ((Number(S.params.thresholdCents) || 1.0) / 100) + regimePenalty;
+  const effectiveThreshold = ((Number(S.params.thresholdCents) || 2.0) / 100) + regimePenalty;
   const ec = bestEdge * 100;
   const appliedRiskFrac = calcCompoundingRiskFraction(winProb);
 
@@ -1065,10 +1065,19 @@ function setSig(type, main, detail, badge) {
   el('sig-badge').className = 'signal-badge ' + (type === 'up' ? 'badge-up' : type === 'down' ? 'badge-dn' : 'badge-wa');
 }
 
+function liveTickLoop() {
+  if (S.position || MKT_CACHE.btc.p != null) {
+    renderLiveModelIndicators();
+    drawChart();
+  }
+  requestAnimationFrame(liveTickLoop);
+}
+
 syncServerState(false);
 fetchMacro();
-setInterval(() => syncServerState(false), 2500);
+setInterval(() => syncServerState(false), 800);
 setInterval(fetchMacro, 60000);
+requestAnimationFrame(liveTickLoop);
 window.addEventListener('resize', drawChart);
 </script>
 </body>
